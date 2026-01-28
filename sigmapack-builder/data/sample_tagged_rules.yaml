@@ -1,0 +1,63 @@
+rules:
+  - title: SSH Brute Force
+    description: Detects repeated failed SSH logins (auth.log / sshd).
+    status: experimental
+    logsource:
+      product: linux
+      service: auth
+    detection:
+      selection:
+        message|contains:
+          - "Failed password"
+          - "Invalid user"
+      condition: selection
+    attack:
+      - tactic: Credential Access
+        technique_id: T1110
+        technique: Brute Force
+    level: medium
+    falsepositives:
+      - Users typing passwords wrong
+      - Misconfigured monitoring checks
+
+  - title: PowerShell EncodedCommand
+    description: Flags PowerShell execution using -EncodedCommand (often used to obfuscate payloads).
+    status: experimental
+    logsource:
+      product: windows
+      service: powershell
+    detection:
+      selection:
+        command_line|contains:
+          - "-EncodedCommand"
+          - " -enc "
+      condition: selection
+    attack:
+      - tactic: Defense Evasion
+        technique_id: T1027
+        technique: Obfuscated/Compressed Files and Information
+      - tactic: Execution
+        technique_id: T1059.001
+        technique: PowerShell
+    level: high
+    falsepositives:
+      - Some legitimate admin scripts use encoded arguments
+
+  - title: Suspicious Sudo Usage
+    description: Detects sudo execution that may indicate privilege escalation attempts.
+    logsource:
+      product: linux
+      service: auth
+    detection:
+      selection:
+        message|contains:
+          - "sudo:"
+          - "COMMAND="
+      condition: selection
+    attack:
+      - tactic: Privilege Escalation
+        technique_id: T1548.003
+        technique: Sudo and Sudo Caching
+    level: medium
+    falsepositives:
+      - Normal admin activity

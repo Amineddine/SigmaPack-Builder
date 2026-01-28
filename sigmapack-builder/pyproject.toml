@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sigmapack-builder"
+version = "0.1.0"
+description = "Convert ATT&CK-tagged detection rules into Sigma-like YAML packs."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+authors = [{name = "Your Name", email = "you@example.com"}]
+keywords = ["cybersecurity", "sigma", "mitre", "attack", "detection-engineering", "rule-pack"]
+dependencies = [
+  "PyYAML>=6.0",
+  "rich>=13.0",
+]
+
+[project.scripts]
+sigmapack = "sigmapack_builder.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "."}
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["sigmapack_builder*"]
