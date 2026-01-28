@@ -9,7 +9,7 @@ description = "Convert ATT&CK-tagged detection rules into Sigma-like YAML packs.
 readme = "README.md"
 requires-python = ">=3.10"
 license = {file = "LICENSE"}
-authors = [{name = "Your Name", email = "you@example.com"}]
+authors = [{name = Amineddine Znin, email = amineeddine006@gmail.com}]
 keywords = ["cybersecurity", "sigma", "mitre", "attack", "detection-engineering", "rule-pack"]
 dependencies = [
   "PyYAML>=6.0",
